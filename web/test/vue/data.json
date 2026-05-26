@@ -1,0 +1,12 @@
+[
+  { "id": 1,  "name": "王小明", "subject": "數學", "score": 88 },
+  { "id": 2,  "name": "李大華", "subject": "英文", "score": 76 },
+  { "id": 3,  "name": "陳美玲", "subject": "國文", "score": 92 },
+  { "id": 4,  "name": "張志強", "subject": "物理", "score": 65 },
+  { "id": 5,  "name": "林佳穎", "subject": "化學", "score": 81 },
+  { "id": 6,  "name": "黃文彥", "subject": "生物", "score": 74 },
+  { "id": 7,  "name": "吳怡君", "subject": "歷史", "score": 95 },
+  { "id": 8,  "name": "蔡明翰", "subject": "地理", "score": 70 },
+  { "id": 9,  "name": "鄭雅雯", "subject": "資訊", "score": 89 },
+  { "id": 10, "name": "許志明", "subject": "體育", "score": 83 }
+]

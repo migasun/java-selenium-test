@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>學生成績表</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { border-collapse: collapse; width: 60%; }
+        th, td { border: 1px solid #999; padding: 8px 12px; text-align: center; }
+        th { background-color: #f0f0f0; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        #status { color: #888; margin: 8px 0; }
+        #status.error { color: #c00; }
+    </style>
+</head>
+<body>
+    <h1 id="page-title">學生成績表</h1>
+    <div id="status" data-testid="status">載入中...</div>
+    <table id="score-table">
+        <thead>
+            <tr>
+                <th>編號</th>
+                <th>姓名</th>
+                <th>科目</th>
+                <th>成績</th>
+            </tr>
+        </thead>
+        <tbody id="score-body"></tbody>
+    </table>
+
+    <script>
+        const tbody = document.getElementById('score-body');
+        const status = document.getElementById('status');
+
+        function renderStudents(students) {
+            tbody.innerHTML = '';
+            students.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.setAttribute('data-testid', 'student-row-' + s.id);
+                tr.innerHTML =
+                    '<td class="col-id">' + s.id + '</td>' +
+                    '<td class="col-name">' + s.name + '</td>' +
+                    '<td class="col-subject">' + s.subject + '</td>' +
+                    '<td class="col-score">' + s.score + '</td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        fetch('data.json')
+            .then(res => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(data => {
+                renderStudents(data);
+                status.textContent = '載入完成,共 ' + data.length + ' 筆';
+                status.setAttribute('data-loaded', 'true');
+            })
+            .catch(err => {
+                status.textContent = '載入失敗: ' + err.message;
+                status.classList.add('error');
+                status.setAttribute('data-loaded', 'false');
+            });
+    </script>
+</body>
+</html>
