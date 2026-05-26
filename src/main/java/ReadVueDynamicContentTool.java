@@ -16,12 +16,12 @@ public class ReadVueDynamicContentTool {
     public static void main(String[] args) {
         ChromeOptions options = new ChromeOptions();
 
-        // 如果在伺服器或 Docker 環境執行，建議使用 headless
-        options.addArguments("--headless=new");
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
-        options.addArguments("--disable-gpu");
-        options.addArguments("--window-size=1280,800");
+//        // 如果在伺服器或 Docker 環境執行，建議使用 headless
+//        options.addArguments("--headless=new");
+//        options.addArguments("--no-sandbox");
+//        options.addArguments("--disable-dev-shm-usage");
+//        options.addArguments("--disable-gpu");
+//        options.addArguments("--window-size=1280,800");
 
         WebDriver driver = new ChromeDriver(options);
 
